@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Form Registrasi Mata Kuliah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="container">
+
+    <header class="page-head">
+      <span class="eyebrow">Pemrograman Web · Pertemuan 6</span>
+      <h1>Registrasi Mata Kuliah</h1>
+      <p>Ketik beberapa huruf pada kolom nama, nanti muncul rekomendasi nama mahasiswa. Pilih salah satu dan NRP terisi otomatis.</p>
+    </header>
+
+    <div class="layout">
+
+      <!-- ============ FORM ============ -->
+      <section class="card" aria-labelledby="form-title">
+        <h2 class="card__title" id="form-title">Form registrasi</h2>
+
+        <form id="reg-form" novalidate autocomplete="off">
+
+          <div class="field">
+            <label for="nama">Nama mahasiswa</label>
+            <div class="autocomplete">
+              <input type="text" id="nama" name="nama" placeholder="Coba ketik: a, sit, atau ri"
+                     role="combobox" aria-autocomplete="list" aria-expanded="false"
+                     aria-controls="suggestions" autocomplete="off">
+              <ul id="suggestions" class="suggestions" role="listbox" aria-label="Rekomendasi nama" hidden></ul>
+            </div>
+            <small class="error" id="error-nama"></small>
+          </div>
+
+          <div class="field">
+            <label for="nrp">NRP</label>
+            <input type="text" id="nrp" name="nrp" inputmode="numeric" maxlength="10" placeholder="10 digit angka">
+            <small class="error" id="error-nrp"></small>
+          </div>
+
+          <div class="field">
+            <label for="matkul">Mata kuliah</label>
+            <select id="matkul" name="matkul">
+              <option value="">Pilih mata kuliah</option>
+            </select>
+            <small class="error" id="error-matkul"></small>
+          </div>
+
+          <div class="field">
+            <label for="dosen">Dosen pengampu</label>
+            <select id="dosen" name="dosen" disabled>
+              <option value="">Pilih mata kuliah dahulu</option>
+            </select>
+            <small class="hint">Daftar dosen menyesuaikan mata kuliah yang dipilih.</small>
+            <small class="error" id="error-dosen"></small>
+          </div>
+
+          <div class="field check">
+            <label class="check__label">
+              <input type="checkbox" id="agree" name="agree">
+              <span>Data yang saya isi sudah benar.</span>
+            </label>
+            <small class="error" id="error-agree"></small>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Daftar</button>
+            <button type="reset" class="btn btn-ghost" id="btn-reset">Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ============ HASIL ============ -->
+      <section class="card" aria-labelledby="result-title">
+        <div class="result-head">
+          <h2 class="card__title" id="result-title">Registrasi terbaru <span class="count" id="count">0</span></h2>
+          <button type="button" class="link-btn" id="btn-clear" hidden>Hapus semua</button>
+        </div>
+
+        <div class="success" id="success" role="status" hidden></div>
+
+        <ul class="reg-list" id="reg-list"></ul>
+
+        <div class="empty" id="empty">
+          <p>Belum ada registrasi. Isi formulir di sebelah untuk mencoba.</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
